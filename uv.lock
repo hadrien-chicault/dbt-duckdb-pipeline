@@ -4,12 +4,12 @@ requires-python = ">=3.14"
 
 [[package]]
 name = "dbt"
-version = "2.0.14"
+version = "2.0.19"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "mashumaro", extra = ["msgpack"] },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b9/2e/075512fb72ce59e1d7cb58ecd7d3308536112af516c581cd081621afd453/dbt-2.0.14.tar.gz", hash = "sha256:80f20bc6db0a46883d6cefd6b51c99633528e3acb14b4707c148c39b9b429883", size = 3337, upload-time = "2026-12-02T07:43:41.244Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/0e/33/36c23608700ab7f2daf6955a8c754313181f381288bbe11d9c5a683801e0/dbt-2.0.19.tar.gz", hash = "sha256:8429e2479a9b8e5ad0d4914e07337d516d1f7811cfd85b1b18f09e390623a212", size = 3330, upload-time = "2026-12-10T19:22:08.764Z" }
 
 [[package]]
 name = "dbt-duckdb-pipeline"
