@@ -40,6 +40,9 @@ jobs:
           cp analytics/target/index.html docs/
           cp analytics/target/manifest.json docs/
           cp -r analytics/target/assets docs/
+          if [ -f analytics/target/catalog.json ]; then
+            cp analytics/target/catalog.json docs/
+          fi
 
       - name: Publish DuckDB
         run: |
@@ -53,5 +56,15 @@ jobs:
         with:
           path: docs/
 
-      - name: Deploy GitHub Pages
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
         uses: actions/deploy-pages@v4
