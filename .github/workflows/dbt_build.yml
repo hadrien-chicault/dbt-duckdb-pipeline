@@ -39,7 +39,6 @@ jobs:
           rm -rf docs/*
           cp analytics/target/index.html docs/
           cp analytics/target/manifest.json docs/
-          cp analytics/target/catalog.json docs/
           cp -r analytics/target/assets docs/
 
       - name: Publish DuckDB
