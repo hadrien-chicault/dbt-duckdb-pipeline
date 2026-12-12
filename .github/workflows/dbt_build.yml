@@ -1,24 +1,58 @@
+
 name: dbt build & publish
+
 on:
   push:
     branches: [main]
   schedule:
-    - cron: '17 6 * * 1'    # Mondays — the pipeline runs while you sleep
-  workflow_dispatch:        # …and a manual Run button
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
 permissions:
-  contents: write           # lets the workflow update the release
+  contents: write
+  pages: write
+  id-token: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: astral-sh/setup-uv@v5
+
       - run: uv sync
+
       - run: uv run python scripts/download_data.py
-      - run: uv run dbt build --profiles-dir ../ci
+
+      - name: Build dbt project
+        run: uv run dbt build --profiles-dir ../ci
         working-directory: analytics
-      - run: |
+
+      - name: Generate dbt documentation
+        run: uv run dbt docs generate --profiles-dir ../ci
+        working-directory: analytics
+
+      - name: Prepare documentation
+        run: |
+          rm -rf docs/*
+          cp analytics/target/index.html docs/
+          cp analytics/target/manifest.json docs/
+          cp analytics/target/catalog.json docs/
+          cp -r analytics/target/assets docs/
+
+      - name: Publish DuckDB
+        run: |
           gh release create warehouse --notes "Warehouse — auto-built by dbt" || true
           gh release upload warehouse data/prod.duckdb --clobber
         env:
           GH_TOKEN: ${{ github.token }}
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/
+
+      - name: Deploy GitHub Pages
+        uses: actions/deploy-pages@v4
