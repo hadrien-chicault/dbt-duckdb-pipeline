@@ -2,7 +2,7 @@
     
 
     create  table
-      "dev"."main"."dim_time_spine__dbt_tmp"
+      "prod"."main"."dim_time_spine__dbt_tmp"
   
     
     as (

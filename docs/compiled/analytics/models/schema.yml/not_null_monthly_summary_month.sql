@@ -5,7 +5,7 @@
 
 
 select month
-from "dev"."main"."monthly_summary"
+from "prod"."main"."monthly_summary"
 where month is null
 
 

@@ -1,6 +1,6 @@
 
   
-  create view "dev"."main"."job_postings__dbt_tmp" as (
+  create view "prod"."main"."job_postings__dbt_tmp" as (
     
 
 SELECT

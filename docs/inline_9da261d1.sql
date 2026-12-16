@@ -1,1 +1,0 @@
-SELECT job_posted_at, search_date, job_id FROM {{ source('raw', 'job_postings') }}
