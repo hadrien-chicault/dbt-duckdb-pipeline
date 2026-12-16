@@ -1,4 +1,3 @@
-```yaml
 name: dbt build & publish
 
 on:
@@ -68,4 +67,3 @@ jobs:
             --notes "Warehouse — auto-built by dbt" || true
 
           gh release upload warehouse data/prod.duckdb --clobber
-```
