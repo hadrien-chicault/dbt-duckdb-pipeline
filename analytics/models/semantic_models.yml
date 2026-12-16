@@ -1,0 +1,46 @@
+semantic_models:
+  - name: job_postings
+    description: "Job posting observations collected by the pipeline."
+    model: ref('job_postings')
+
+    defaults:
+      agg_time_dimension: search_date
+
+    entities:
+      - name: job_posting
+        type: foreign
+        expr: job_id
+
+    dimensions:
+      - name: search_date
+        type: time
+        type_params:
+          time_granularity: day
+
+      - name: search_term
+        type: categorical
+
+      - name: job_title
+        type: categorical
+
+      - name: company_name
+        type: categorical
+
+      - name: job_location
+        type: categorical
+
+      - name: job_schedule_type
+        type: categorical
+
+      - name: job_work_from_home
+        type: categorical
+
+    measures:
+      - name: posting_observations
+        description: "Number of scraped job posting observations."
+        agg: count
+
+      - name: unique_job_ids
+        description: "Number of distinct job IDs."
+        agg: count_distinct
+        expr: job_id
