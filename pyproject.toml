@@ -8,9 +8,10 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
-    "dbt>=2.0.14",
+    "dbt-core==1.12.8",
+    "dbt-duckdb",
+    "dbt-metricflow==0.16.0",
 ]
-
 [project.scripts]
 dbt-duckdb-pipeline = "dbt_duckdb_pipeline:main"
 
