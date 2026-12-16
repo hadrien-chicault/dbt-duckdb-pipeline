@@ -1,0 +1,1 @@
+DESCRIBE SELECT * FROM {{ source('raw', 'job_postings') }}

@@ -1,0 +1,1 @@
+SELECT job_posted_at, search_date, job_id FROM '../data/raw/raw_job_postings_*.parquet'
