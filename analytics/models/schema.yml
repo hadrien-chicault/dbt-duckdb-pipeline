@@ -50,9 +50,6 @@ models:
 
       - name: job_posted_at
         description: Original publication date of the job posting.
-        granularity: day
-        dimension:
-          type: time
 
       - name: job_schedule_type
         description: Schedule as posted.
@@ -81,13 +78,6 @@ models:
         type: simple
         agg: count
         expr: 1
-
-      - name: posting_observations_by_publication_date
-        description: Number of observations analyzed by publication date.
-        type: simple
-        agg: count
-        expr: 1
-        agg_time_dimension: job_posted_at
 
       - name: distinct_job_ids
         description: Number of distinct non-null scraper job identifiers.
