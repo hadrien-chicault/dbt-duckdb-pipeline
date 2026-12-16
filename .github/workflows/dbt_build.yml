@@ -1,4 +1,4 @@
-
+```yaml
 name: dbt build & publish
 
 on:
@@ -10,8 +10,11 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
+  pages: read
+
+concurrency:
+  group: dbt-build
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -19,52 +22,50 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: astral-sh/setup-uv@v5
 
-      - run: uv sync
+      - name: Install dependencies
+        run: uv sync
 
-      - run: uv run python scripts/download_data.py
+      - name: Download source data
+        run: uv run python scripts/download_data.py
 
       - name: Build dbt project
         run: uv run dbt build --profiles-dir ../ci
         working-directory: analytics
 
-      # - name: Generate dbt documentation
-      #   run: uv run dbt docs generate --profiles-dir ../ci
-      #   working-directory: analytics
+      - name: Generate dbt documentation
+        run: uv run dbt docs generate --profiles-dir ../ci
+        working-directory: analytics
 
-      # - name: Prepare documentation
-      #   run: |
-      #     rm -rf docs/*
-      #     cp analytics/target/index.html docs/
-      #     cp analytics/target/manifest.json docs/
-      #     cp -r analytics/target/assets docs/
-      #     if [ -f analytics/target/catalog.json ]; then
-      #       cp analytics/target/catalog.json docs/
-      #     fi
-
-      - name: Publish DuckDB
+      - name: Prepare documentation
         run: |
-          gh release create warehouse --notes "Warehouse — auto-built by dbt" || true
-          gh release upload warehouse data/prod.duckdb --clobber
+          rm -rf docs
+          mkdir -p docs
+          cp -R analytics/target/. docs/
+
+      - name: Commit and push documentation
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add docs/
+
+          if ! git diff --cached --quiet; then
+            git commit -m "docs: update dbt documentation [skip ci]"
+            git push origin HEAD:main
+          fi
+
+      - name: Publish DuckDB release
         env:
           GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create warehouse \
+            --title "Warehouse" \
+            --notes "Warehouse — auto-built by dbt" || true
 
-      - name: Upload GitHub Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs/
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          gh release upload warehouse data/prod.duckdb --clobber
+```
