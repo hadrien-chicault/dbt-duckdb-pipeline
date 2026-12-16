@@ -6,6 +6,8 @@ The project demonstrates how raw data can be transformed into analytics-ready da
 
 ---
 
+# [📚 Documentation]( https://hadrien-chicault.github.io/dbt-duckdb-pipeline/)
+
 ## 1. Project Overview
 
 ### Objectives
